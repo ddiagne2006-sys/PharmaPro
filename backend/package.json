@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "node --watch src/server.js",
-    "start": "node src/server.js",
+    "start": "node src/utils/seed.js && node src/server.js",
     "seed": "node src/utils/seed.js",
     "backup": "node src/utils/backup.js"
   },
