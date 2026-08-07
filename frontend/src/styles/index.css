@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --tenant-primary: #0F6E5C; /* écrasé dynamiquement selon la pharmacie active */
+}
+
+body {
+  @apply bg-paper text-ink font-sans antialiased;
+}
+
+h1, h2, h3, .font-display {
+  font-family: "Fraunces", serif;
+  letter-spacing: -0.01em;
+}
+
+/* Accessibilité : focus clavier toujours visible */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--tenant-primary);
+  outline-offset: 2px;
+}
+
+.card {
+  @apply bg-white border border-line rounded-md;
+}
+
+.btn-primary {
+  background-color: var(--tenant-primary);
+  @apply text-white font-medium px-4 py-2 rounded-sm hover:opacity-90 transition;
+}
+
+.sidebar-link {
+  @apply flex items-center gap-3 px-4 py-2.5 rounded-sm text-sm text-ink/70 hover:bg-pine-50 hover:text-pine-900 transition;
+}
+
+.sidebar-link.active {
+  @apply bg-pine-50 text-pine-900 font-medium;
+}
+
+/* Impression du reçu de caisse : seul #printable-receipt doit apparaître sur le papier */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-receipt,
+  #printable-receipt * {
+    visibility: visible;
+  }
+  #printable-receipt {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+  }
+}
